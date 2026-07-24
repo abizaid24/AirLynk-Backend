@@ -1,209 +1,384 @@
-# AirLynk — Airline Booking Platform Backend
+<div align="center">
 
-Production-style **FastAPI + PostgreSQL/SQLite** backend for an airline booking platform with:
+# ✈️ AirLynk AI
 
-- JWT auth (access + refresh), email OTP verification, guest checkout  
-- Multi-class flight search (Economy / Premium Economy / Business / First)  
-- DB-based seat locking (`locked_until` — no Redis)  
-- **Unified Order ID** (flight + seats + baggage + ancillaries)  
-- Stripe payments + **demo-confirm** mode for zero-cost demos  
-- Loyalty tiers, price-drop alerts, fare-trend history, carbon estimates  
-- Gemini AI Assistant with **function-calling only** for real data  
-- APScheduler jobs (seat-lock cleanup, price alerts)  
-- Admin analytics (revenue, occupancy)
+### Intelligent Airline Booking Platform Backend
 
----
+Production-ready airline booking backend built with **Python**, **FastAPI**, **PostgreSQL**, and **Google Gemini AI**.
 
-## Quick start (VS Code / local)
+A modern airline booking platform featuring secure authentication, intelligent booking workflows, AI-powered assistance, Stripe payments, loyalty rewards, price tracking, and production-grade backend architecture.
 
-### 1. Prerequisites
+<p>
 
-- **Python 3.12+** ([python.org](https://www.python.org/downloads/))
-- **Git**
-- Optional: **Docker Desktop** (for PostgreSQL)
+<img src="https://img.shields.io/badge/Python-3.12+-3776AB?style=for-the-badge&logo=python&logoColor=white"/>
 
-### 2. Get the project on your machine
+<img src="https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white"/>
 
-If you received this folder as a zip/archive:
+<img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white"/>
 
-```bash
-# Extract, then:
-cd airlynk-backend
-```
+<img src="https://img.shields.io/badge/Google-Gemini-4285F4?style=for-the-badge"/>
 
-Or clone from your GitHub remote after you push it:
+<img src="https://img.shields.io/badge/Stripe-Payments-635BFF?style=for-the-badge&logo=stripe&logoColor=white"/>
 
-```bash
-git clone <your-repo-url> airlynk-backend
-cd airlynk-backend
-```
+<img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white"/>
 
-### 3. Create virtual environment & install deps
+</p>
 
-**Windows (PowerShell):**
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install --upgrade pip
-pip install -r requirements.txt
-```
-
-**macOS / Linux:**
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install --upgrade pip
-pip install -r requirements.txt
-```
-
-### 4. Environment file
-
-```bash
-# Already included: .env (SQLite zero-setup)
-# Or copy the example:
-cp .env.example .env
-```
-
-Default `.env` uses **SQLite** (`airlynk.db`) so you can run without Postgres.
-
-To use **PostgreSQL** (recommended for production showcase):
-
-```env
-DATABASE_URL=postgresql+asyncpg://postgres:postgres@localhost:5432/airlynk
-```
-
-Start Postgres with Docker:
-
-```bash
-docker compose up -d db
-```
-
-### 5. Open in VS Code & run
-
-1. Open the `airlynk-backend` folder in VS Code  
-2. Select the `.venv` interpreter (`Ctrl/Cmd+Shift+P` → *Python: Select Interpreter*)  
-3. In the terminal (venv active):
-
-```bash
-uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
-```
-
-4. Open interactive docs: **http://127.0.0.1:8000/docs**
-
-On first start the app will:
-
-- Create all tables  
-- Seed airports, 14 days of flights, seats (first 3 days), admin + demo users  
-
-### 6. Demo accounts
-
-| Role  | Email               | Password     |
-|-------|---------------------|--------------|
-| Admin | `admin@airlynk.demo`| `Admin@12345`|
-| User  | `demo@airlynk.demo` | `Demo@12345` |
-
-OTP in development is always **`123456`**.
+</div>
 
 ---
 
-## Full booking flow (try in Swagger)
+# 🚀 Overview
 
-1. **Login** → `POST /api/v1/auth/login`  
-2. **Search** → `GET /api/v1/flights?origin=LHE&destination=DXB`  
-3. **Seat map** → `GET /api/v1/flights/{id}/seats`  
-4. **Lock seat** → `POST /api/v1/seats/{seat_id}/lock`  
-5. **Create order** → `POST /api/v1/orders` (flight + passengers + ancillaries)  
-6. **Pay (demo)** → `POST /api/v1/payments/create-intent` then `POST /api/v1/payments/demo-confirm`  
-7. **E-ticket PDF** → `GET /api/v1/orders/{id}/ticket`  
-8. **AI chat** → `POST /api/v1/ai/chat`  
-   Example: `"Find flights from LHE to DXB"`
+AirLynk AI is a production-style airline booking backend designed using modern backend engineering practices.
+
+The platform supports secure authentication, intelligent flight booking, seat management, payment processing, AI-powered travel assistance, and scalable REST APIs.
+
+This project demonstrates enterprise-level backend development using Python and FastAPI while integrating AI technologies into real-world workflows.
 
 ---
 
-## Docker (API + Postgres)
+# ✨ Key Features
+
+## 🔐 Authentication
+
+- JWT Authentication
+- Access & Refresh Tokens
+- Email OTP Verification
+- Guest Checkout
+- Secure Password Hashing
+
+---
+
+## ✈️ Flight Booking
+
+- Flight Search
+- Multi-Class Booking
+
+  - Economy
+  - Premium Economy
+  - Business
+  - First Class
+
+- Passenger Management
+- Unified Booking System
+
+---
+
+## 💺 Smart Seat Management
+
+Database-driven seat locking using **locked_until**.
+
+Unlike Redis-based implementations, AirLynk uses database transactions to simplify infrastructure while maintaining booking consistency.
+
+---
+
+## 💳 Payments
+
+- Stripe Integration
+- Demo Payment Mode
+- Unified Order Processing
+- PDF E-Ticket Generation
+
+---
+
+## 🤖 AI Travel Assistant
+
+Powered by **Google Gemini** with function calling.
+
+The AI assistant can:
+
+- Search Flights
+- Explain Prices
+- Check Booking Status
+- Recommend Routes
+- Answer Travel Queries
+
+All AI responses are generated using live database functions to minimize hallucinations.
+
+---
+
+## 📈 Smart Features
+
+- Loyalty Rewards
+- Fare Trend Analysis
+- Price Drop Alerts
+- Carbon Emission Estimation
+- Booking History
+- Travel Insights
+
+---
+
+## 📊 Admin Dashboard
+
+- Revenue Analytics
+- Occupancy Reports
+- Booking Statistics
+- User Management
+- Flight Performance
+
+---
+
+# 🏗 Architecture
+
+```text
+                Client Applications
+                        │
+                        ▼
+                 FastAPI REST API
+                        │
+        ┌───────────────┼────────────────┐
+        │               │                │
+ Authentication     Flight Engine      AI Assistant
+        │               │                │
+        └───────────────┼────────────────┘
+                        │
+                 Business Services
+                        │
+                        ▼
+               PostgreSQL / SQLite
+```
+
+---
+
+# 🛠 Technology Stack
+
+| Category | Technologies |
+|----------|--------------|
+| Language | Python 3.12 |
+| Framework | FastAPI |
+| ORM | SQLAlchemy |
+| Validation | Pydantic v2 |
+| Database | PostgreSQL / SQLite |
+| Authentication | JWT |
+| AI | Google Gemini |
+| Scheduler | APScheduler |
+| Payments | Stripe |
+| Deployment | Docker |
+
+---
+
+# 📂 Project Structure
 
 ```bash
-cp .env.example .env
-# set DATABASE_URL to postgresql+asyncpg://postgres:postgres@db:5432/airlynk
-docker compose up --build
-```
-
-API: http://localhost:8000/docs  
-
----
-
-## Tests
-
-```bash
-pip install aiosqlite pytest pytest-asyncio httpx
-pytest -q
-```
-
----
-
-## Project structure
-
-```
 airlynk-backend/
+│
 ├── app/
-│   ├── main.py              # FastAPI app, CORS, routers, lifespan
-│   ├── scheduler.py         # APScheduler jobs
-│   ├── core/                # config, security, deps, exceptions
-│   ├── database/            # async engine, seed data
-│   ├── models/              # SQLAlchemy ORM
-│   ├── schemas/             # Pydantic v2
-│   ├── routers/             # HTTP layer
-│   ├── services/            # Business logic
-│   └── utils/               # constants, logger
-├── alembic/                 # Migrations
+│   ├── api/
+│   ├── core/
+│   ├── database/
+│   ├── models/
+│   ├── routers/
+│   ├── schemas/
+│   ├── services/
+│   ├── scheduler.py
+│   ├── utils/
+│   └── main.py
+│
+├── alembic/
 ├── tests/
-├── requirements.txt
 ├── Dockerfile
 ├── docker-compose.yml
+├── requirements.txt
 └── .env.example
 ```
 
 ---
 
-## API modules
+# ⚡ Quick Start
 
-| Module | Prefix |
-|--------|--------|
-| Auth | `/api/v1/auth` |
-| Users | `/api/v1/users` |
-| Flights | `/api/v1/flights` |
-| Orders | `/api/v1/orders` |
-| Seats | `/api/v1/seats` |
-| Payments | `/api/v1/payments` |
-| Price alerts | `/api/v1/price-alerts` |
-| Reviews | `/api/v1/reviews` |
-| AI | `/api/v1/ai` |
-| Admin | `/api/v1/admin` |
+## Clone Repository
+
+```bash
+git clone https://github.com/abizaid24/airlynk-backend.git
+
+cd airlynk-backend
+```
 
 ---
 
-## Optional integrations
+## Create Virtual Environment
 
-| Service | Env vars |
+### Windows
+
+```powershell
+python -m venv .venv
+
+.\.venv\Scripts\Activate.ps1
+```
+
+### Linux / macOS
+
+```bash
+python3 -m venv .venv
+
+source .venv/bin/activate
+```
+
+---
+
+## Install Dependencies
+
+```bash
+pip install --upgrade pip
+
+pip install -r requirements.txt
+```
+
+---
+
+## Configure Environment
+
+Copy the example environment file.
+
+```bash
+cp .env.example .env
+```
+
+Default configuration uses SQLite.
+
+For PostgreSQL:
+
+```env
+DATABASE_URL=postgresql+asyncpg://postgres:postgres@localhost:5432/airlynk
+```
+
+---
+
+## Run Application
+
+```bash
+uvicorn app.main:app --reload
+```
+
+Swagger Documentation
+
+```
+http://127.0.0.1:8000/docs
+```
+
+---
+
+# 🐳 Docker
+
+```bash
+docker compose up --build
+```
+
+Swagger
+
+```
+http://localhost:8000/docs
+```
+
+---
+
+# 🔌 API Modules
+
+| Module | Endpoint |
 |---------|----------|
-| **Neon Postgres** | `DATABASE_URL=postgresql+asyncpg://...@...neon.tech/...?sslmode=require` |
-| **Stripe test** | `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` |
-| **Gemini AI** | `GEMINI_API_KEY` (without it, rule-based AI still uses real DB tools) |
-| **Resend email** | `EMAIL_PROVIDER=resend`, `RESEND_API_KEY` |
+| Authentication | /api/v1/auth |
+| Users | /api/v1/users |
+| Flights | /api/v1/flights |
+| Orders | /api/v1/orders |
+| Seats | /api/v1/seats |
+| Payments | /api/v1/payments |
+| AI Assistant | /api/v1/ai |
+| Reviews | /api/v1/reviews |
+| Price Alerts | /api/v1/price-alerts |
+| Admin | /api/v1/admin |
 
 ---
 
-## Design highlights
+# 👤 Demo Accounts
 
-- **No Redis / Celery** — seat locks & OTP use DB columns; background work uses FastAPI `BackgroundTasks` + APScheduler  
-- **Order unification** — one `order_id` for the whole trip (Lufthansa/Amadeus-inspired)  
-- **Transparent pricing** — subtotal, 12% tax, flat booking fee, loyalty discount shown separately  
-- **AI guardrails** — flight/price/status answers only via function calls against the live database  
+| Role | Email | Password |
+|------|-------|----------|
+| Admin | admin@airlynk.demo | Admin@12345 |
+| User | demo@airlynk.demo | Demo@12345 |
+
+Development OTP
+
+```
+123456
+```
 
 ---
 
-## License
+# 🧪 Running Tests
 
-MIT — built as a portfolio / client showcase project.
+```bash
+pytest -q
+```
+
+---
+
+# 📸 Screenshots
+
+> Add screenshots here.
+
+- Home Page
+- Flight Search
+- Seat Selection
+- Booking Flow
+- Swagger UI
+- AI Assistant
+- Admin Dashboard
+
+---
+
+# 🌟 Why AirLynk?
+
+AirLynk AI showcases modern backend engineering through:
+
+- Production-ready FastAPI architecture
+- Secure authentication
+- Modular code organization
+- AI-powered workflows
+- Payment integration
+- Background task scheduling
+- Database-first seat locking
+- Scalable REST APIs
+
+It serves as a portfolio project demonstrating real-world backend development practices and AI integration.
+
+---
+
+# 🚀 Future Improvements
+
+- Flight Cancellation & Refunds
+- Multi-Currency Support
+- Real-Time Flight Status
+- WebSocket Notifications
+- Kubernetes Deployment
+- CI/CD with GitHub Actions
+- Redis Caching
+- Microservices Architecture
+
+---
+
+# 📄 License
+
+Licensed under the MIT License.
+
+---
+
+# 👨‍💻 Author
+
+## Hafiz Abi Zaid
+
+Python Backend Developer • FastAPI • Agentic AI
+
+📧 **hafizabizaid@gmail.com**
+
+🌐 **https://github.com/abizaid24**
+
+---
+
+<div align="center">
+
+### ⭐ If you found this project helpful, consider giving it a Star!
+
+Building scalable backend systems with Python & AI.
+
+</div>
